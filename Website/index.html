@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staffing & IT Consulting | Cognera</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Modern / Futuristic Theme */
+        :root{
+            --bg-dark-1: #030312;
+            --bg-dark-2: #071026;
+            --glass: rgba(255,255,255,0.04);
+            --accent: #ff6a00;
+            --accent-2: #7c3aed;
+            --muted: #9aa7bf;
+        }
+
+        body {
+            background: linear-gradient(180deg,var(--bg-dark-1), var(--bg-dark-2));
+            color: #b2cdee;
+            -webkit-font-smoothing:antialiased;
+            transition: background .45s ease;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 24px rgba(2,6,23,0.45);
+        }
+
+        /* HERO image */
+        .hero-full {
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            background-image: url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=3840&q=80');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center right;
+            position: relative;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(10,25,47,0.75) 0%, rgba(10,25,47,0.35) 45%, rgba(10,25,47,0.65) 100%);
+        }
+        .hero-inner { position: relative; z-index: 2; }
+        .hero-title { font-weight: 700; color: #ffffff; text-shadow: 0 6px 24px rgba(0,0,0,0.6); }
+        .hero-sub { color: rgba(255,255,255,0.9); }
+
+
+
+
+        /* Feature Cards */
+        .expertise-wrap { padding: 4.5rem 1rem; background: #fff; }
+        .expertise-heading { color: #f97316; font-weight: 600; }
+        .expertise-sub { color: #0f172a; font-weight: 700; }
+        .feature-grid { margin-top: 1.5rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(1, minmax(0,1fr)); }
+        @media(min-width:768px){ .feature-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+        .feature-card { 
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 12px 40px rgba(2,6,23,0.65);
+            display:flex; align-items:center; gap:1rem;
+            transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease;
+        }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(2,6,23,0.7); }
+        .feature-icon { width:56px; height:56px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:#fff3f0; flex-shrink:0; }
+        .feature-icon.blue { background:#e0f2fe; }
+        .feature-icon.green { background:#dcfce7; }
+        .feature-icon.orange { background:#fff7ed; }
+        .feature-title { font-weight:700; color:#0b1220; }
+        .feature-cta { margin-left:auto; color:#f97316; font-weight:600; }
+
+
+
+
+        /* Connecting Talent styles */
+        .connecting-wrap { background: #071229; color: #ffffff; padding: 3rem 1rem; }
+        .connecting-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+        .connecting-header .title { color:#fb923c; font-weight:700; font-size:1.25rem; }
+        .connecting-header .cta { margin-left:auto; }
+        .horizontal-scroll { display:flex; gap:1rem; overflow-x:auto; padding:1rem 0; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+        .horizontal-scroll::-webkit-scrollbar { height:8px; }
+        .horizontal-scroll::-webkit-scrollbar-thumb { background:#334155; border-radius:9999px; }
+        .connect-card { 
+            min-width:320px; flex:0 0 auto; 
+            background:linear-gradient(180deg,#081225 0%, #061521 100%); 
+            border-radius:12px; padding:1rem; 
+            box-shadow: 0 12px 30px rgba(2,6,23,0.6); 
+            scroll-snap-align:center; color:#fff; 
+            transform: translateY(12px); opacity:0; 
+            animation: fadeUp .6s ease forwards; will-change: transform, opacity; 
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.04);
+            box-shadow: 0 12px 40px rgba(2,6,23,0.65);
+            transition: transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s ease;
+        }
+        .connect-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 28px 50px rgba(2,6,23,0.7); }
+        .connect-card img { width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:0.75rem; transition: transform .45s cubic-bezier(.2,.9,.3,1), filter .3s ease, box-shadow .3s ease; }
+        .connect-card h4 { color:#fff; font-weight:700; margin-bottom:0.25rem; }
+        .connect-card p { color:#9ca3af; font-size:0.95rem; }
+        .connect-card:hover img { transform: scale(1.05) translateY(-6px); filter: contrast(1.05) saturate(1.05); box-shadow: 0 12px 30px rgba(2,6,23,0.5); }
+
+        /* subtle decorative accent */
+        .connect-card::after { content: ''; position: absolute; inset: auto 1rem 1rem auto; width: 56px; height: 4px; background: linear-gradient(90deg,#f97316,#fb923c); border-radius: 999px; opacity: .08; }
+
+        /* staggered entrance */
+        .horizontal-scroll .connect-card:nth-child(1){ animation-delay: .05s; }
+        .horizontal-scroll .connect-card:nth-child(2){ animation-delay: .12s; }
+        .horizontal-scroll .connect-card:nth-child(3){ animation-delay: .19s; }
+        .horizontal-scroll .connect-card:nth-child(4){ animation-delay: .26s; }
+        .horizontal-scroll .connect-card:nth-child(5){ animation-delay: .33s; }
+
+        @keyframes fadeUp { to { transform: translateY(0); opacity:1; } }
+        @keyframes fadeInUp { to { opacity:1; transform: translateY(0); } }
+
+        /* minor adjustments */
+        header .nav-container{ display:flex; align-items:center; gap:1rem; }
+        header .nav-links a{ color:#0b1220; font-weight:600; }
+
+        /* Trusted-by marquee */
+        .logo-marquee { overflow: hidden; width: 100%; background: transparent; }
+        .logo-marquee.full-bleed { 
+            width: 100vw; position: relative; left: 50%; 
+            margin-left: -50vw; margin-right: -50vw; 
+            padding: 1rem 0; 
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); 
+        }
+        .logo-track { display: flex; gap: 2rem; align-items: center; width: max-content; animation: scroll-left 22s linear infinite; padding: 0 2rem; }
+        .logo-track:hover { animation-play-state: paused; }
+        .logo-item { flex: 0 0 auto; display:flex; align-items:center; justify-content:center; }
+        .logo-track img { max-height: 56px; opacity: .9; filter: grayscale(10%); transition: transform .3s ease, opacity .2s ease; }
+        .logo-track img:hover { transform: translateY(-6px); opacity: 1; filter: none; }
+        @keyframes scroll-left { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* minor tweaks for forms */
+        input, textarea, select { background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color: #e6eef8; }
+        input::placeholder, textarea::placeholder { color: rgba(230,238,248,0.45); }
+
+        /* Carousel styles */
+        .hero-carousel { min-height:72vh; position:relative; overflow:hidden; }
+        .carousel-slide { position:absolute; inset:0; background-size:cover; background-position:center right; opacity:0; transition: opacity 1s ease; }
+        .carousel-slide.active { opacity:1; }
+        .hero-overlay { position:absolute; inset:0; background: linear-gradient(90deg, rgba(10,25,47,0.75) 0%, rgba(10,25,47,0.35) 45%, rgba(10,25,47,0.65) 100%); z-index:10; }
+        .hero-inner { position:relative; z-index:20; }
+        .carousel-indicators button { width:10px; height:10px; border-radius:9999px; background:rgba(255,255,255,0.5); border:none; }
+        .carousel-indicators button.active { background: #ff7a18; box-shadow: 0 4px 12px rgba(124,58,237,0.18); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Header -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+    <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+            <a href="#home" class="inline-flex items-center gap-3">
+                <img src="https://placehold.co/140x46/3B82F6/ffffff?text=Cognera" alt="Cognera Logo" class="h-8">
+            </a>
+        </div>
+
+        <div class="hidden md:flex space-x-8 nav-links">
+            <a href="#home" class="hover:text-blue-600">Home</a>
+            <a href="#about" class="hover:text-blue-600">About</a>
+            <a href="#services" class="hover:text-blue-600">Services</a>
+            <a href="#consulting" class="hover:text-blue-600">IT Consulting</a>
+            <a href="#contact" class="hover:text-blue-600">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="#contact" class="bg-orange-500 text-white px-4 py-2 rounded-full font-semibold hover:bg-orange-600">CONTACT</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero-carousel relative">
+        <div class="carousel-slide active" style="background-image: url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1526378729645-2f1bb4a1b0c7?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="carousel-slide" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80');"></div>
+
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="container mx-auto px-6 hero-inner">
+            <div class="max-w-2xl text-left">
+                <h1 class="hero-title text-4xl md:text-6xl leading-tight mb-4">Fueling Industry Evolution through Smart Innovation </h1>
+                <p class="hero-sub text-lg md:text-xl mb-6">Agile Workforce Augmentation</p>
+                <div class="flex gap-3">
+                    <a href="#services" class="btn-neon">Explore Services</a>
+                    <a href="contact.html" class="bg-white text-blue-700 px-6 py-3 rounded-full font-semibold">Contact Us</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="carousel-indicators absolute left-1/2 transform -translate-x-1/2 bottom-6 flex gap-2 z-20"></div>
+    </section>
+
+    <!-- Areas of Expertise -->
+    <section class="expertise-wrap">
+        <div class="container mx-auto px-6 text-center">
+            <p class="expertise-heading">Cognera Areas of Expertise to</p>
+            <h2 class="expertise-sub text-2xl md:text-3xl mt-2">Drive Success</h2>
+            <p class="text-gray-600 mt-4 max-w-3xl mx-auto">We help businesses grow across the globe through innovative IT solutions. Our IT expertise focuses on solving problems according to your business needs — enabling high-tech transformation and measurable results.</p>
+
+            <div class="feature-grid mt-8">
+                <!-- updated Enterprise Application Development card with stacked icons -->
+                <div class="feature-card">
+                    <div class="feature-icon orange" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">
+                        <!-- gear / cog icon -->
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.983 1.5a1 1 0 011.999 0l.094 2.2a7.002 7.002 0 012.064.873l1.99-1.144a1 1 0 011.37.366l1.1 1.9a1 1 0 01-.246 1.32l-1.69 1.52a7.04 7.04 0 010 2.29l1.69 1.52a1 1 0 01.246 1.32l-1.1 1.9a1 1 0 01-1.37.366l-1.99-1.144a7.002 7.002 0 01-2.064.873l-.094 2.2a1 1 0 01-1.999 0l-.094-2.2a7.002 7.002 0 01-2.064-.873L6.86 18.15a1 1 0 01-1.37-.366l-1.1-1.9a1 1 0 01.246-1.32l1.69-1.52a7.04 7.04 0 010-2.29L3.626 7.15A1 1 0 013.38 5.83l1.1-1.9A1 1 0 015.85 3.96l1.99 1.144c.625-.35 1.3-.63 2.064-.873L11.89 1.5zM12 15a3 3 0 100-6 3 3 0 000 6z" fill="#f97316" />
+                        </svg>
+                        <!-- database / stack icon -->
+                        <svg width="28" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C7.03 2 3 3.79 3 6s4.03 4 9 4 9-1.79 9-4-4.03-4-9-4zm0 6c-4.97 0-9-.95-9-2s4.03-2 9-2 9 .95 9 2-4.03 2-9 2zm0 2c4.26 0 7.84.95 9 2v6c0 2.21-4.03 4-9 4s-9-1.79-9-4v-6c1.16-1.05 4.74-2 9-2z" fill="#0369a1" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Enterprise Application Development</div>
+                        <div class="text-sm text-gray-600">Custom scalable enterprise apps to power your core processes.</div>
+                    </div>
+                    <div class="feature-cta">›</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.5 4 2 7-6-4-6 4 2-7L2 9h7l3-7z" stroke="#0369a1" stroke-width="0" fill="#0369a1"/></svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Product Engineering Services</div>
+                        <div class="text-sm text-gray-600">From concept to launch — product engineering that accelerates innovation.</div>
+                    </div>
+                    <div class="feature-cta">›</div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#10B981"/></svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Staff Augmentation Services</div>
+                        <div class="text-sm text-gray-600">Flexible, vetted talent to scale your technology teams quickly.</div>
+                    </div>
+                    <div class="feature-cta">›</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Bar -->
+    <section class="py-8 bg-white border-t">
+        <div class="container mx-auto px-6 flex items-center justify-between">
+            <div class="max-w-2xl">
+                <p class="text-orange-500 font-semibold">Built for ambitious leaders hungry for growth.</p>
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mt-1">Need a tech partner who scales with your vision?</h3>
+            </div>
+            <!-- submit button intentionally removed -->
+        </div>
+    </section>
+
+    <!-- Company Stats / About Panel -->
+    <section class="relative overflow-hidden bg-slate-900 text-white py-16">
+        <div class="absolute inset-0 opacity-20" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=60'); background-size:cover; background-position:center; filter:brightness(0.25);"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-6">
+                    <p class="text-orange-400 text-xl mb-2">When People Collaborate,</p>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Magic Happens</h2>
+                    <p class="text-gray-300 max-w-xl mb-6">We truly believe that together we achieve more! Working with the world's best IT professionals, we build sophisticated agile systems that can be customized for your niche. Collaborating with Cognera enables the integration of scalable IT services to achieve profitability.</p>
+                    <a href="#contact" class="inline-block bg-orange-500 text-white px-5 py-3 rounded-full font-semibold">LET'S CONNECT</a>
+                </div>
+
+                <div class="md:col-span-6">
+                    <div class="grid grid-cols-2 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">2023</div>
+                            <div class="text-white font-semibold mt-1">Founded</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">4</div>
+                            <div class="text-white font-semibold mt-1">Across Locations</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">25+</div>
+                            <div class="text-white font-semibold mt-1">Clients</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">5+</div>
+                            <div class="text-white font-semibold mt-1">Spread Across Countries</div>
+                        </div>
+                        <div class="col-span-2 mt-8">
+                            <div class="text-4xl md:text-5xl text-orange-400 font-bold">150+</div>
+                            <div class="text-white font-semibold mt-1">Professionals</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <svg class="absolute left-0 bottom-0 w-full" viewBox="0 0 1440 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 120C120 60 240 40 360 80C480 120 600 160 720 140C840 120 960 60 1080 80C1200 100 1320 160 1440 140V200H0V120Z" fill="#071229" opacity="0.9"></path><path d="M0 140C120 100 240 80 360 110C480 140 600 180 720 160C840 140 960 100 1080 120C1200 140 1320 180 1440 160" stroke="#f97316" stroke-width="2" stroke-opacity="0.6" fill="none"></path></svg>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <span class="text-red-600 font-semibold text-sm uppercase" style="font-size:25px;">Our Offerings</span>
+            <h2 class="text-2xl md:text-3xl font-bold mb-12 text-orange-500">
+                Strategic Staffing Solutions
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Direct Hire -->
+                <div class="bg-gray-100 rounded-2xl p-8 card-animate">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80" alt="Direct Hire" class="rounded-xl mb-4 w-full h-48 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-red-600">Direct Hire</h3>
+                    <p class="text-gray-600">We find and vet top-tier talent for your critical, long-term roles.</p>
+                </div>
+                <!-- Card 2: Contract Staffing -->
+                <div class="bg-gray-100 rounded-2xl p-8 card-animate">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=500&q=80" alt="Contract Staffing" class="rounded-xl mb-4 w-full h-48 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-green-600">Contract Staffing</h3>
+                    <p class="text-gray-600">Scale your team up or down with flexibility for projects and seasonal needs.</p>
+                </div>
+                <!-- Card 3: Contract-to-Hire -->
+                <div class="bg-gray-100 rounded-2xl p-8 card-animate">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=500&q=80" alt="Contract-to-Hire" class="rounded-xl mb-4 w-full h-48 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-600">Contract-to-Hire</h3>
+                    <p class="text-gray-600">Evaluate candidates on the job before making a full-time offer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IT Consulting Section -->
+    <section id="consulting" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <span class="text-blue-600 font-semibold text-sm uppercase" style="font-size:25px;">IT Consulting</span>
+            <h2 class="text-2xl md:text-3xl font-bold mb-12 text-orange-500">Transforming Your Business Through Technology</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: IT Strategy -->
+                <div class="bg-white rounded-2xl p-8 card-animate">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=500&q=80" alt="IT Strategy Consulting" class="rounded-xl mb-4 w-full h-48 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-blue-600">IT Strategy & Planning</h3>
+                    <p class="text-gray-600">Align your technology roadmap with your business goals.</p>
+                </div>
+                <!-- Card 2: Digital Transformation -->
+                <div class="bg-white rounded-2xl p-8 card-animate">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80" alt="Digital Transformation" class="rounded-xl mb-4 w-full h-48 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-red-600">Digital Transformation</h3>
+                    <p class="text-gray-600">Modernize your operations and adopt new technologies.</p>
+                </div>
+                <!-- Card 3: Project Management -->
+                <div class="bg-white rounded-2xl p-8 card-animate">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=500&q=80" alt="Project Management" class="rounded-xl mb-4 w-full h-48 object-cover">
+                    <h3 class="text-xl font-bold mb-2 text-green-600">Agile Project Management</h3>
+                    <p class="text-gray-600">Deliver projects on time and on budget with experienced PMs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="bg-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-slate-600">We've moved contact details and forms to a dedicated page. Visit our <a href="contact.html" class="text-orange-400 font-semibold">Contact page</a> to get in touch.</p>
+        </div>
+    </section>
+
+    <!-- Company Stats / About Panel -->
+    <section class="relative overflow-hidden bg-slate-900 text-white py-16">
+        <div class="absolute inset-0 opacity-20" style="background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=60'); background-size:cover; background-position:center; filter:brightness(0.25);"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-6">
+                    <p class="text-orange-400 text-xl mb-2">When People Collaborate,</p>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Magic Happens</h2>
+                    <p class="text-gray-300 max-w-xl mb-6">We truly believe that together we achieve more! Working with the world's best IT professionals, we build sophisticated agile systems that can be customized for your niche. Collaborating with Cognera enables the integration of scalable IT services to achieve profitability.</p>
+                    <a href="#contact" class="inline-block bg-orange-500 text-white px-5 py-3 rounded-full font-semibold">LET'S CONNECT</a>
+                </div>
+
+                <div class="md:col-span-6">
+                    <div class="grid grid-cols-2 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">2023</div>
+                            <div class="text-white font-semibold mt-1">Founded</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">4</div>
+                            <div class="text-white font-semibold mt-1">Across Locations</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">25+</div>
+                            <div class="text-white font-semibold mt-1">Clients</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl md:text-4xl text-orange-400 font-bold">5+</div>
+                            <div class="text-white font-semibold mt-1">Spread Across Countries</div>
+                        </div>
+                        <div class="col-span-2 mt-8">
+                            <div class="text-4xl md:text-5xl text-orange-400 font-bold">150+</div>
+                            <div class="text-white font-semibold mt-1">Professionals</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <svg class="absolute left-0 bottom-0 w-full" viewBox="0 0 1440 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 120C120 60 240 40 360 80C480 120 600 160 720 140C840 120 960 60 1080 80C1200 100 1320 160 1440 140V200H0V120Z" fill="#071229" opacity="0.9"></path><path d="M0 140C120 100 240 80 360 110C480 140 600 180 720 160C840 140 960 100 1080 120C1200 140 1320 180 1440 160" stroke="#f97316" stroke-width="2" stroke-opacity="0.6" fill="none"></path></svg>
+    </section>
+
+    <!-- Connecting Talent Section -->
+    <section id="connecting" class="connecting-wrap">
+        <div class="container mx-auto px-4">
+            <div class="connecting-header">
+                <div>
+                    <div class="title">Connecting Talent</div>
+                    <p class="text-gray-300 max-w-2xl">We connect skilled professionals with the right opportunities through our curated talent network.</p>
+                </div>
+                <div class="cta">
+                    <a href="#contact" class="bg-orange-500 text-white px-4 py-2 rounded-full font-semibold">Request Talent</a>
+                </div>
+            </div>
+
+            <div class="horizontal-scroll">
+                <div class="connect-card relative">
+                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1200&q=80" alt="Talent Network - modern team">
+                    <h4>Talent Network</h4>
+                    <p>Access to a large, vetted pool of engineers, designers and product experts to scale your teams fast.</p>
+                </div>
+
+                <div class="connect-card relative">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80" alt="Candidate Screening - interview">
+                    <h4>Candidate Screening</h4>
+                    <p>Thorough technical assessments and interview support to ensure top-tier skill fit.</p>
+                </div>
+
+                <div class="connect-card relative">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Cultural Fit - collaboration">
+                    <h4>Cultural Fit</h4>
+                    <p>We prioritize alignment with your team culture and long-term objectives for stronger retention.</p>
+                </div>
+
+                <div class="connect-card relative">
+                    <img src="https://images.unsplash.com/photo-1515162305288-7d8f4a3b5f3e?auto=format&fit=crop&w=1200&q=80" alt="Fast Deployment - onboarding">
+                    <h4>Fast Deployment</h4>
+                    <p>Rapid onboarding and project-ready talent so you can hit timelines without delay.</p>
+                </div>
+
+                <div class="connect-card relative">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80" alt="Retention Support - engagement">
+                    <h4>Retention Support</h4>
+                    <p>Proactive programs and mentorship to improve engagement and long-term retention.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUSTED BY LEADING ORGANIZATIONS (scrolling logos) -->
+    <section id="trusted" class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-lg font-semibold text-gray-700 uppercase mb-4">TRUSTED BY LEADING ORGANIZATIONS</h3>
+        </div>
+        <div class="logo-marquee full-bleed" aria-label="Trusted by leading organizations">
+            <div class="logo-track" aria-hidden="true">
+                <!-- primary set -->
+                <div class="logo-item"><img src="https://placehold.co/180x60/3B82F6/ffffff?text=Global+Logic" alt="Global Logic"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/10B981/ffffff?text=Sumeru" alt="Sumeru"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/000000/ffffff?text=IBM" alt="IBM"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/EF4444/ffffff?text=EnY" alt="EnY"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/1F2937/ffffff?text=HCL" alt="HCL"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/64748B/ffffff?text=Coforge" alt="Coforge"></div>
+                <!-- duplicate set for seamless scroll -->
+                <div class="logo-item"><img src="https://placehold.co/180x60/3B82F6/ffffff?text=Global+Logic" alt="Global Logic"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/10B981/ffffff?text=Sumeru" alt="Sumeru"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/000000/ffffff?text=IBM" alt="IBM"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/EF4444/ffffff?text=EnY" alt="EnY"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/1F2937/ffffff?text=HCL" alt="HCL"></div>
+                <div class="logo-item"><img src="https://placehold.co/180x60/64748B/ffffff?text=Coforge" alt="Coforge"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-400 py-8">
+    <div class="container mx-auto px-4 text-center text-sm">
+        <p>&copy; 2023 Cognera. All Rights Reserved.</p>
+        <p class="mt-2">
+            <a href="#" class="hover:text-white">Privacy Policy</a> | <a href="#" class="hover:text-white">Terms of Service</a>
+        </p>
+    </div>
+</footer>
+
+<script>
+    (function(){
+        const slides = Array.from(document.querySelectorAll('.hero-carousel .carousel-slide'));
+        const indicatorsWrap = document.querySelector('.hero-carousel .carousel-indicators');
+        let idx = 0;
+        // build indicators
+        slides.forEach((s,i)=>{
+            const btn = document.createElement('button');
+            btn.addEventListener('click', ()=>{ goTo(i); resetTimer(); });
+            if(i===0) btn.classList.add('active');
+            indicatorsWrap.appendChild(btn);
+        });
+
+        function goTo(i){
+            slides[idx].classList.remove('active');
+            indicatorsWrap.children[idx].classList.remove('active');
+            idx = i;
+            slides[idx].classList.add('active');
+            indicatorsWrap.children[idx].classList.add('active');
+        }
+
+        // auto-rotate every 5 seconds
+        let timer = setInterval(()=>{ goTo((idx+1)%slides.length); }, 5000);
+        function resetTimer(){ clearInterval(timer); timer = setInterval(()=>{ goTo((idx+1)%slides.length); }, 5000); }
+
+        // pause on hover
+        const carousel = document.querySelector('.hero-carousel');
+        carousel.addEventListener('mouseenter', ()=> clearInterval(timer));
+        carousel.addEventListener('mouseleave', ()=> { resetTimer(); });
+    })();
+</script>
+
+</body>
+</html>
